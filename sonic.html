@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Sonic Dancer</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: #0f172a;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin-bottom: 25px;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    img {
+      width: 320px;
+      height: 320px;
+      object-fit: contain;
+      border-radius: 15px;
+      background: #111827;
+      padding: 10px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #06b6d4;
+      color: black;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Sonic Dancer</h1>
+
+  <img id="img"
+    src="https://www.nicepng.com/png/full/199-1995793_sonic-mania-sonic-sprite-png-clipart-library-download.png">
+
+  <button onclick="toggle()">Dançar 🔥</button>
+
+  <!-- 🔊 usa áudio local ou confiável -->
+<audio id="audio" loop>
+  <source src="sonic.mp3" type="audio/mpeg">
+</audio>
+
+  <script>
+let active = false;
+
+function toggle() {
+  const img = document.getElementById("img");
+  const audio = document.getElementById("audio");
+
+  if (!active) {
+    img.src = "https://i.pinimg.com/originals/0d/6d/50/0d6d506032c5cffc91c1891185ac9446.gif";
+
+    audio.volume = 0.5;
+    audio.play(); // toca o arquivo local
+
+  } else {
+    img.src = "https://www.nicepng.com/png/full/199-1995793_sonic-mania-sonic-sprite-png-clipart-library-download.png";
+
+    audio.pause();
+    audio.currentTime = 0;
+  }
+
+  active = !active;
+}
+  </script>
+
+</body>
+</html>
